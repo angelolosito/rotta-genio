@@ -4,6 +4,7 @@ const C = 'Calcolo verificabile · Allegato C, Matematica';
 const IEEE = 'IEEE Std 145, definizioni dei termini sulle antenne', A10 = 'ICAO, Annesso 10, Vol. I', FAA = 'FAA, Instrument Flying Handbook (FAA-H-8083-15B)';
 const SED = 'Sedra e Smith, Microelectronic Circuits', POZ = 'Pozar, Microwave Engineering', SKO = 'Skolnik, Introduction to Radar Systems', BAL = 'Balanis, Antenna Theory', HAY = 'Haykin, Communication Systems';
 const G = 'Grammatica inglese, livello B1 QCER', L = 'Lessico tecnico generale, livello B1';
+const N = 'Libri e appunti indicati nella pagina dell\'argomento';
 const R = [
 // ---- test d'ingresso: matematica
 ['m01','alg-1',1,'Quanto vale (−2)³ · (−2)² ?',['−32','32','−64','64'],'Stessa base: si sommano gli esponenti. (−2)⁵ = −32.',C,1],
@@ -93,6 +94,45 @@ const R = [
 ['e33','cir-2',2,'Per dimezzare la frequenza di risonanza, a parità di L, la capacità deve:',['quadruplicare','raddoppiare','dimezzarsi','diventare un quarto'],'f₀ dipende dalla radice di C.','Calcolo verificabile · '+SED],
 ['e34','cir-2',2,'Secondo il criterio di Barkhausen, a regime il guadagno d\'anello ha:',['modulo 1 e fase multipla di 360°','modulo maggiore di 10 e fase di 180°','modulo 0 e fase di 90°','modulo 1 e fase di 90°'],'Il segnale deve tornare con la stessa ampiezza e in fase.',SED],
 ['e35','cir-2',2,'Nell\'oscillatore Colpitts la reazione si preleva da:',['un partitore di condensatori','un partitore di induttori','un cristallo di quarzo in serie','un trasformatore di uscita'],'Il partitore induttivo è tipico dell\'Hartley.',SED],
+['m51','alg-5',1,'Le soluzioni di 3x² − 12x = 0 sono:',['x = 0 e x = 4', 'x = 4', 'x = 0 e x = −4', 'x = 2 e x = −2'],'3x(x − 4) = 0. Dividendo per x si perderebbe la soluzione 0.',C],
+['m52','alg-5',2,'Se il discriminante è negativo, l’equazione di 2° grado ha:',['nessuna soluzione reale', 'una soluzione doppia', 'due soluzioni negative', 'infinite soluzioni'],'Non esiste la radice quadrata reale di un numero negativo.',C],
+['m53','alg-5',2,'Per quali k l’equazione x² − kx + 9 = 0 ha due soluzioni coincidenti?',['k = 6 e k = −6', 'k = 9', 'k = 3 e k = −3', 'k = 0'],'Serve k² − 36 = 0.',C],
+['m54','alg-5',2,'x² > 9 è verificata per:',['x < −3 oppure x > 3', 'x > 3', '−3 < x < 3', 'x > −3'],'La parabola x² − 9 è positiva all’esterno delle radici.',C],
+['m55','alg-6',1,'Le soluzioni reali di x⁴ − 5x² + 4 = 0 sono:',['±1 e ±2', '1 e 4', '±2', '1 e 2'],'Con t = x²: t = 1 e t = 4.',C],
+['m56','alg-6',1,'x³ = −8 ha come soluzione reale:',['x = −2', 'x = 2', 'x = ±2', 'nessuna'],'Con esponente dispari il segno si conserva.',C],
+['m57','alg-6',2,'x⁴ − 3x² − 4 = 0 ha soluzioni reali:',['x = ±2', 'x = ±2 e x = ±1', 'x = 4 e x = −1', 'nessuna'],'t = 4 dà ±2; t = −1 non dà soluzioni.',C],
+['m58','alg-6',2,'Le soluzioni di x³ − 2x² − 5x + 6 = 0 sono:',['1, 3 e −2', '1, −3 e 2', '−1, 3 e 2', '1, 2 e 3'],'(x − 1)(x − 3)(x + 2) = 0.',C],
+['m59','alg-6',3,'(x − 1)(x − 3)(x + 2) > 0 è verificata per:',['−2 < x < 1 oppure x > 3', 'x < −2 oppure 1 < x < 3', 'x > 3', '1 < x < 3'],'I segni si alternano; oltre la radice più grande il prodotto è positivo.',C],
+['e36','cir-3',1,'L’effetto piezoelettrico inverso consiste in:',['una deformazione del cristallo prodotta da una tensione', 'una tensione prodotta da una deformazione', 'un aumento di resistenza con la temperatura', 'un’emissione di luce al passaggio di corrente'],'La seconda descrizione è l’effetto diretto.',N],
+['e37','cir-3',2,'Il quarzo rende stabile un oscillatore soprattutto perché:',['ha un fattore di merito molto alto', 'fornisce energia al circuito', 'ha una resistenza molto alta a ogni frequenza', 'lavora solo in corrente continua'],'È un risonatore passivo con perdite minime: la frequenza cambia pochissimo.',N],
+['e38','cir-3',3,'Tra la risonanza serie e quella parallelo, il quarzo si comporta come:',['un induttore', 'un condensatore', 'una resistenza pura', 'un circuito aperto'],'È la striscia sottile di frequenze in cui lavora l’oscillatore Pierce.',N],
+['e39','cir-3',2,'Un riferimento da 10 MHz con errore di 20 ppm può sbagliare di:',['200 Hz', '20 Hz', '2 kHz', '20 kHz'],'10⁷ · 20 · 10⁻⁶ = 200 Hz.',N],
+['e40','cir-3',2,'In un OCXO la stabilità si ottiene:',['mantenendo il quarzo a temperatura costante in un forno', 'raffreddando il quarzo con azoto liquido', 'sostituendo il quarzo con un circuito LC', 'aumentando la tensione di alimentazione'],'Il TCXO invece misura la temperatura e compensa.',N],
+['e41','cir-4',2,'Il rendimento teorico massimo di un amplificatore in classe B è circa:',['78,5%', '25%', '50%', '100%'],'È π/4. Il 25% è la classe A con carico resistivo.',N],
+['e42','cir-4',2,'La distorsione di incrocio (crossover) è tipica della classe:',['B', 'A', 'C con carico risonante', 'A con trasformatore'],'Vicino allo zero nessuno dei due transistor ha superato la soglia. Si riduce con la classe AB.',N],
+['e43','cir-4',2,'In uno stadio in classe C la sinusoide viene ricostruita da:',['un circuito risonante in uscita', 'un secondo transistor complementare', 'una resistenza di emettitore', 'un diodo Zener in parallelo'],'Il circuito LC lascia passare la fondamentale e attenua le armoniche.',N],
+['e44','cir-4',1,'Due stadi con guadagno 20 dB e 13 dB in cascata danno:',['33 dB', '260 dB', '7 dB', '16,5 dB'],'In decibel i guadagni si sommano.',N],
+['e45','cir-4',3,'Per amplificare un segnale già modulato in ampiezza conviene un finale:',['lineare, in classe A o AB', 'in classe C', 'in classe B con un solo transistor', 'qualsiasi, purché accordato'],'L’informazione è nell’ampiezza: la classe C la rovinerebbe.',N],
+['e46','cir-5',2,'Nel klystron gli elettroni si raggruppano in pacchetti:',['nello spazio di deriva tra le cavità', 'dentro il catodo', 'nel collettore', 'lungo un’elica metallica'],'I più veloci raggiungono i più lenti partiti prima.',N],
+['e47','cir-5',2,'La struttura a elica della TWT serve a:',['rallentare l’onda lungo l’asse del tubo', 'aumentare la velocità degli elettroni', 'generare il campo magnetico di focalizzazione', 'raffreddare il collettore'],'Così onda e fascio viaggiano quasi alla stessa velocità.',N],
+['e48','cir-5',1,'Quale tubo è adatto ad amplificare su una banda molto larga?',['TWT', 'klystron a più cavità', 'magnetron', 'klystron reflex'],'Non usa cavità risonanti, che limiterebbero la banda.',N],
+['e49','cir-5',2,'Un magnetron da 100 kW di picco emette impulsi di 1 µs, 1000 al secondo. La potenza media è:',['100 W', '1 kW', '10 W', '100 kW'],'Resta acceso per un millesimo del tempo.',N],
+['e50','cir-5',3,'Un radar con magnetron è meno adatto alla misura Doppler perché:',['la fase di ogni impulso è casuale', 'la potenza di picco è troppo bassa', 'la frequenza è sempre inferiore a 1 GHz', 'può trasmettere solo in continua'],'La fase trasmessa va misurata e memorizzata a ogni impulso.',N],
+['e51','sem-1',1,'Per ottenere silicio di tipo P si droga con elementi:',['trivalenti, come il boro', 'pentavalenti, come il fosforo', 'tetravalenti, come il germanio', 'nobili, come l’argon'],'Manca un elettrone: si forma una lacuna.',N],
+['e52','sem-1',2,'In polarizzazione inversa la zona di svuotamento:',['si allarga', 'si restringe', 'scompare', 'resta invariata'],'La tensione esterna rinforza la barriera.',N],
+['e53','sem-1',2,'Con E = 12 V, Zener da 5,1 V e R = 230 Ω, la corrente in R è:',['30 mA', '52 mA', '22 mA', '10 mA'],'(12 − 5,1)/230 = 30 mA.',N],
+['e54','sem-1',2,'Un raddrizzatore a onda intera alimentato a 400 Hz ha un ripple a:',['800 Hz', '400 Hz', '200 Hz', '1600 Hz'],'Ci sono due gobbe per ogni periodo.',N],
+['e55','sem-1',3,'Negli Zener da pochi volt (sotto circa 5 V) prevale:',['l’effetto Zener', 'l’effetto valanga', 'l’effetto fotoelettrico', 'l’effetto Early'],'Il campo intenso nella giunzione sottile strappa gli elettroni dai legami.',N],
+['e56','sem-2',1,'Per lavorare in zona attiva un BJT richiede:',['BE diretta e BC inversa', 'BE inversa e BC diretta', 'entrambe le giunzioni dirette', 'entrambe le giunzioni inverse'],'Entrambe dirette: saturazione. Nessuna in conduzione: interdizione.',N],
+['e57','sem-2',1,'Con I_B = 20 µA e β = 150, in zona attiva I_C vale:',['3 mA', '7,5 mA', '0,3 mA', '30 mA'],'150 · 20 µA = 3000 µA.',N],
+['e58','sem-2',2,'Se α = 0,99, β vale:',['99', '0,99', '990', '9,9'],'β = α/(1 − α).',N],
+['e59','sem-2',2,'Un BJT in saturazione si comporta come:',['un interruttore chiuso', 'un interruttore aperto', 'un amplificatore lineare', 'un generatore di tensione alternata'],'V_CE scende a circa 0,2 V.',N],
+['e60','sem-2',2,'Lo stadio a emettitore comune:',['inverte la fase del segnale', 'ha guadagno di tensione circa 1', 'ha resistenza di uscita nulla', 'non amplifica la corrente'],'Se I_C aumenta, la tensione di collettore diminuisce.',N],
+['e61','sem-3',1,'Un MOSFET ad arricchimento a canale N con V_GS = 0:',['è spento', 'è acceso', 'è in saturazione', 'è in breakdown'],'Il canale si forma solo sopra la tensione di soglia.',N],
+['e62','sem-3',2,'La tecnologia CMOS consuma poco a riposo perché:',['uno dei due transistor complementari è sempre spento', 'lavora sempre a bassa frequenza', 'usa solo transistor a canale P', 'la tensione di alimentazione è nulla'],'Non c’è un percorso diretto tra alimentazione e massa.',N],
+['e63','sem-3',2,'Se la tensione di alimentazione di un circuito CMOS si dimezza, la potenza dinamica:',['diventa un quarto', 'si dimezza', 'resta uguale', 'raddoppia'],'P = C · V² · f.',N],
+['e64','sem-3',3,'Con k = 0,5 mA/V², V_T = 2 V e V_GS = 4 V, in saturazione I_D vale:',['2 mA', '1 mA', '4 mA', '8 mA'],'0,5 · (4 − 2)² = 2 mA.',N],
+['e65','sem-3',2,'Un MOSFET usato come interruttore chiuso lavora in zona:',['ohmica', 'di saturazione', 'di interdizione', 'di breakdown'],'Si comporta come una piccola resistenza, R_DS(on).',N],
 ];
 // ---- inglese: [argomento, frase, giusta, altre tre, spiegazione]
 const T = [

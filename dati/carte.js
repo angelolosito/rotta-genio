@@ -15,6 +15,9 @@ alg-4|Resta 0 = 5 oppure 0 = 0: che equazione è?|0 = 5 impossibile, 0 = 0 indet
 alg-4|Perché non si toglie il denominatore in una disequazione fratta?|Non se ne conosce il segno, quindi non si sa se invertire il verso
 alg-5|Formula risolutiva di ax² + bx + c = 0|x = (−b ± √(b² − 4ac)) / 2a
 alg-5|Somma e prodotto delle radici|Somma = −b/a, prodotto = c/a
+alg-5|I tre casi del discriminante|Positivo: due soluzioni. Zero: una doppia. Negativo: nessuna reale
+alg-5|Trinomio con a > 0: dove è negativo?|Tra le due radici, se esistono
+alg-6|Come si risolve una biquadratica?|Si pone t = x², si risolve in t, poi si torna a x
 alg-10|Definizione di logₐ b|L'esponente da dare ad a per ottenere b (a > 0, a ≠ 1, b > 0)
 alg-10|log(a/b) = ?|log a − log b
 alg-10|log(aⁿ) = ?|n · log a
@@ -45,10 +48,27 @@ cir-2|Impedenza a f₀ in serie e in parallelo|Serie minima, parallelo massima
 cir-2|Q di un circuito serie|2πf₀L / R
 cir-2|Colpitts e Hartley|Colpitts: partitore di condensatori. Hartley: partitore induttivo
 cir-3|Perché il quarzo è stabile?|È un risonatore piezoelettrico con Q altissimo: la frequenza cambia pochissimo
+cir-3|Effetto piezoelettrico diretto e inverso|Diretto: deformazione → tensione. Inverso: tensione → deformazione
+cir-3|XO, TCXO, OCXO|Quarzo semplice; compensato in temperatura; in forno a temperatura costante
+cir-3|Sintetizzatore PLL|f uscita = N · f riferimento: cambi N e cambi canale
 cir-4|Angoli di conduzione A, B, C|A 360°, B 180°, C meno di 180°
+cir-4|Rendimenti teorici massimi|A: 25% (50% con trasformatore). B: 78,5%. C: verso il 100%
+cir-4|Distorsione di incrocio|Gradino vicino allo zero in classe B: nessun transistor ha superato la soglia
+cir-4|Quando si usa la classe C?|A banda stretta, con carico risonante, per segnali ad ampiezza costante
 cir-5|TWT in una riga|Amplificatore a microonde a banda larga: il fascio cede energia all'onda in una struttura a onda lenta
 cir-5|Klystron in una riga|Tubo a microonde a modulazione di velocità: gli elettroni si raggruppano tra le cavità
+cir-5|Magnetron in una riga|Oscillatore di potenza a campi incrociati: compatto, ma con fase casuale
+cir-5|Chi amplifica e chi oscilla?|Klystron e TWT amplificano, il magnetron oscilla
 sem-1|A cosa serve lo Zener?|A stabilizzare una tensione, lavorando in breakdown inverso
+sem-1|Tipo N e tipo P|N: drogante pentavalente, maggioritari elettroni. P: trivalente, maggioritari lacune
+sem-1|Zona di svuotamento|Fascia attorno alla giunzione senza portatori mobili, con ioni fissi e campo elettrico
+sem-1|Effetto Zener ed effetto valanga|Zener: campo intenso, sotto circa 5 V. Valanga: urti a catena, sopra circa 6 V
+sem-2|Le tre zone del BJT|Interdizione: aperto. Attiva: amplifica. Saturazione: chiuso
+sem-2|α, β e il loro legame|α = I_C/I_E, β = I_C/I_B, β = α/(1 − α)
+sem-2|Perché la base è sottile e poco drogata?|Per ridurre le ricombinazioni: quasi tutti gli elettroni arrivano al collettore
+sem-3|Arricchimento e svuotamento|Arricchimento: spento a V_GS = 0. Svuotamento: acceso a V_GS = 0
+sem-3|Potenza dinamica CMOS|P = C · V² · f
+sem-3|Saturazione: BJT e MOSFET|BJT: interruttore chiuso. MOSFET: zona a corrente costante, dove amplifica
 sem-3|Vantaggio della CMOS|Assorbimento statico quasi nullo: consuma soprattutto in commutazione
 cem-1|λ, f e c|λ = c / f. A 300 MHz, 1 m
 cem-3|Attenuazione di spazio libero|(4πR/λ)²: cresce con il quadrato di distanza e frequenza

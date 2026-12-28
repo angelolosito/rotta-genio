@@ -20,4 +20,7 @@
 - Riscontro fatto su fonti secondarie e sull'estratto del bando: il PDF ufficiale non era raggiungibile. Da riverificare sul bando nuovo.
 
 ## Da fare
-Guide complete: 6 su 84 (blocco 1: alg-1..4, cir-1, cir-2; copre fino al 20 gennaio 2027), poi a blocchi nell'ordine di `calendario()`; simulatore scritto con griglia; simulatore orale; test fisici; punti titoli.
+Guide complete: 14 su 84 (alg-1..6, cir-1..5, sem-1..3), poi a blocchi nell'ordine di `calendario()`; simulatore scritto con griglia; simulatore orale; test fisici; punti titoli.
+
+## Libri di riferimento
+`dati/libri.js` contiene solo rimandi di pagina ai libri personali. Nel repository non vanno mai messi PDF, scansioni, figure o brani dei libri: i testi delle guide sono scritti da zero.

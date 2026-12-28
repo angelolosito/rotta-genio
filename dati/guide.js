@@ -1,7 +1,6 @@
 // Guide complete, divise in parti: una parte = una sessione. Testi originali; le fonti sono testi aperti usati per il riscontro.
-const f = (...r) => `<p class="f">${r.join('<br>')}</p>`;
-const es = (...v) => `<h3>Esercizi</h3><p class="nota">Prova prima su carta, poi tocca per vedere la soluzione.</p>${v.map(([q, s]) => `<details class="es"><summary><span>${q}</span></summary><div>${s}</div></details>`).join('')}`;
-const att = (t) => `<div class="att"><b>Errore tipico.</b> ${t}</div>`;
+import { f, es, att } from './aiuti.js';
+import { BLOCCO2 } from './guide2.js';
 const OSX = 'https://openstax.org/books/algebra-and-trigonometry-2e/pages/', FIO = 'https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/08%3A_Resonance/8.2%3A_Series_Resonance';
 const STE = 'https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_(Steer)/01%3A_Introduction_to_Distributed_Microwave_Circuits/1.04%3A_Distributed_Circuits';
 export const GUIDE = {
@@ -227,3 +226,4 @@ ${att('Scrivere che in un oscillatore |Aβ| deve essere maggiore di 1 è vero so
 <h3>All'orale, le domande probabili</h3><ul><li><b>«Perché serve la reazione positiva?»</b> Perché il segnale riportato deve rinforzare quello presente, quindi tornare in fase.</li><li><b>«Da dove prende energia?»</b> Dall'alimentazione, tramite l'amplificatore.</li></ul>
 ${es(['La rete di reazione ha β = 0,02. Quale guadagno serve a regime?', 'A = 1/β = <b>50</b>. All\'avvio poco di più.'], ['L\'amplificatore sfasa di 180°. Quanto deve sfasare la rete β?', 'Altri <b>180°</b>, per arrivare a 360°.'], ['Perché un oscillatore non ha bisogno di un segnale d\'ingresso?', 'Parte dal rumore presente all\'accensione: la componente a f₀ viene rinforzata a ogni giro finché l\'ampiezza si stabilizza.'])}` }] },
 };
+Object.assign(GUIDE, BLOCCO2);

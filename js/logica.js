@@ -65,10 +65,10 @@ export function pianoOggi(S, oggi, extra = 0) {
   const banca = DOMANDE.filter((d) => d.arg === arg).length;
   let k, ob;
   if (g && n < g.parti.length) [k, ob] = ['lezione', `parte ${n + 1} di ${g.parti.length}: ${g.parti[n].t[0].toLowerCase()}${g.parti[n].t.slice(1)}`];
-  else if (n === 0) [k, ob] = LEZIONI[arg] ? ['lezione', 'leggi la lezione breve'] : ['guida', 'studia i tre punti chiave sul tuo testo'];
+  else if (n === 0) [k, ob] = LEZIONI[arg] ? ['lezione', 'leggi la lezione breve'] : ['guida', 'studia i tre punti chiave'];
   else if (mat === 'ele' && n === a.sess - 1 && n >= 1) [k, ob] = ['scaletta', 'scrivi una scaletta da tema'];
   else if (banca >= 5) [k, ob] = ['esercizi', 'allenati con le domande'];
-  else [k, ob] = ['pratica', mat === 'mat' ? 'svolgi 5 esercizi dal tuo testo' : 'riassumi con parole tue'];
+  else [k, ob] = ['pratica', mat === 'mat' ? 'svolgi 5 esercizi' : 'riassumi con parole tue'];
   return { tipo: 'studio', arg, n, titolo: a.nome, obiettivo: `${ob[0].toUpperCase()}${ob.slice(1)}.`, passi: [...carte, { k, min: resto }, ...coda] };
 }
 

@@ -3,11 +3,15 @@ import { DOMANDE, DOM } from '../dati/domande.js';
 import { CARTE } from '../dati/carte.js';
 import { LEZIONI } from '../dati/lezioni.js';
 import { GUIDE } from '../dati/guide.js';
+import { LIBRI } from '../dati/libri.js';
 import * as X from './logica.js';
 
 const $ = (s) => document.querySelector(s), CHIAVE = 'rotta-genio';
 const FILE_OK = /github\.io$|^localhost$/.test(location.hostname); // nell'anteprima i download sono bloccati
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const PED = /([A-Za-zβα])_([A-Z][A-Za-z0-9]*|m\b|v\b)/g; // V_CE diventa V con pedice
+const ped = (h) => h.replace(PED, '$1<sub>$2</sub>');
+const pedGuida = (h) => h.split(/(<svg[\s\S]*?<\/svg>)/).map((x) => x.startsWith('<svg') ? x.replace(PED, '$1<tspan dy="4" font-size="10">$2</tspan>') : ped(x)).join('');
 const oggi = () => X.iso(new Date());
 const dataIt = (s, o = { day: 'numeric', month: 'long' }) => { const [a, m, g] = s.split('-').map(Number); return new Date(a, m - 1, g, 12).toLocaleDateString('it-IT', o); };
 let S, salvaOk = true, vista = 'oggi', sub = null, orologio = null, avvisoT;
@@ -97,8 +101,8 @@ const V = {
     if (['test', 'inglese', 'esercizi'].includes(k.k)) return barra + (sub === 'esito' ? esitoHtml() : quizHtml());
     if (k.k === 'verifica') return barra + (c.quiz ? (sub === 'esito' ? esitoHtml() : quizHtml()) : vocaleHtml());
     if (k.k === 'lezione') return barra + capo + `<h1 tabindex="-1">${esc(a.nome)}</h1>` + (GUIDE[p.arg] ? parteHtml(p.arg, p.n) : lezioneHtml(p.arg)) + avanti;
-    if (k.k === 'guida') return barra + capo + `<h1 tabindex="-1">${esc(a.nome)}</h1><p>Per questo argomento la lezione non è ancora scritta. Apri il tuo testo e cerca questi tre punti:</p><ul class="punti">${a.punti.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>Alla fine scrivi in due righe la cosa più importante.</p>${nota('Cosa hai capito')}<button class="secondo" data-a="chiedi" data-id="${p.arg}">Copia la richiesta di lezione per Claude</button>` + avanti;
-    if (k.k === 'pratica') return barra + capo + `<h1 tabindex="-1">${esc(a.nome)}</h1><p>${a.mat === 'mat' ? 'Svolgi 5 esercizi dal tuo testo, dal più facile. Segna qui quello che ti ha bloccato.' : 'Chiudi il libro e spiega l\'argomento in 6-8 righe, come se parlassi a un collega.'}</p><ul class="punti">${a.punti.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${nota('Note')}` + avanti;
+    if (k.k === 'guida') return barra + capo + `<h1 tabindex="-1">${esc(a.nome)}</h1><p>Per questo argomento la guida non è ancora scritta: chiedi a Claude di prepararla. Intanto, i punti da capire sono questi:</p><ul class="punti">${a.punti.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${libriHtml(p.arg)}<p>Alla fine scrivi in due righe la cosa più importante.</p>${nota('Cosa hai capito')}<button class="secondo" data-a="chiedi" data-id="${p.arg}">Copia la richiesta di lezione per Claude</button>` + avanti;
+    if (k.k === 'pratica') return barra + capo + `<h1 tabindex="-1">${esc(a.nome)}</h1><p>${a.mat === 'mat' ? 'Svolgi 5 esercizi su questi punti, dal più facile. Segna qui quello che ti ha bloccato.' : 'Chiudi il libro e spiega l\'argomento in 6-8 righe, come se parlassi a un collega.'}</p><ul class="punti">${a.punti.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${nota('Note')}` + avanti;
     return barra + capo + `<h1 tabindex="-1">Scaletta da tema</h1><p>«Il candidato descriva i principi e le applicazioni aeronautiche di: ${esc(a.nome.toLowerCase())}.»</p><p class="nota">Traccia simulata. Scrivi solo i punti, nell'ordine in cui li svolgeresti: definizione, principio, schema o formula, applicazione di bordo, limiti.</p>${nota('La tua scaletta', 9)}<button class="secondo" data-a="correggi" data-id="${p.arg}">Copia per la correzione di Claude</button>` + avanti;
   },
   imp() {
@@ -111,7 +115,8 @@ const V = {
 };
 const nota = (l, r = 4) => `<label>${l}<textarea id="nota" rows="${r}">${esc(S.corrente?.nota)}</textarea></label>`;
 const lezioneHtml = (id) => `<article class="lez">${LEZIONI[id].html}<p class="fonte">${esc(LEZIONI[id].fonte)}</p></article>`;
-const parteHtml = (id, n) => { const g = GUIDE[id], p = g.parti[n]; return `<article class="lez"><h2>Parte ${n + 1} di ${g.parti.length}: ${esc(p.t)}</h2>${p.html}<p class="fonte">Testo scritto da Claude. Per approfondire: ${g.fonti.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('; ')}.</p></article>`; };
+const libriHtml = (id) => LIBRI[id] ? `<div class="libri"><b>Nei tuoi libri</b><ul>${LIBRI[id].map(([t, p]) => `<li>${esc(t)}, pag. ${p}</li>`).join('')}</ul></div>` : '';
+const parteHtml = (id, n) => { const g = GUIDE[id], p = g.parti[n]; return `<article class="lez"><h2>Parte ${n + 1} di ${g.parti.length}: ${esc(p.t)}</h2>${pedGuida(p.html)}<p class="fonte">Testo scritto da Claude.${g.fonti.length ? ` Per approfondire: ${g.fonti.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('; ')}.` : ''}</p>${libriHtml(id)}</article>`; };
 const pronta = (id) => GUIDE[id] ? 'guida completa' : LEZIONI[id] ? 'lezione breve' : '';
 function pianoHtml() {
   const { voci, finito } = X.calendario(S, oggi()), mesi = {};
@@ -123,7 +128,7 @@ function argomento(id) {
   if (id === 'piano') return pianoHtml();
   const a = ARG[id], n = DOMANDE.filter((d) => d.arg === id).length, att = CARTE.filter((c) => c.arg === id), manc = att.filter((c) => !S.carte[c.id]).length;
   return indietro('arg-via', 'Materie') + testa(a.nome) + `<p class="nota">${a.blocco}. ${STATI[X.statoArg(S, id)]}${a.sess ? `, ${Math.min(X.fatte(S, id), a.sess)} sessioni su ${a.sess}` : ''}</p><section><h2>Da saper spiegare</h2><ul class="punti">${a.punti.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
-  <div class="azioni">${n ? `<button class="secondo" data-a="quiz" data-q="arg:${id}">Quiz, ${Math.min(n, 10)} domande</button>` : ''}${att.length ? `<button class="secondo" data-a="attiva" data-id="${id}" ${manc ? '' : 'disabled'}>${manc ? `Aggiungi ${manc} carte` : 'Carte già nel mazzo'}</button>` : ''}${!LEZIONI[id] && !GUIDE[id] && a.sess ? `<button class="secondo" data-a="chiedi" data-id="${id}">Copia la richiesta di lezione per Claude</button>` : ''}</div>${GUIDE[id] ? GUIDE[id].parti.map((p, i) => `<details class="parte" ${i === Math.min(X.fatte(S, id), GUIDE[id].parti.length - 1) ? 'open' : ''}><summary><b>Parte ${i + 1}: ${esc(p.t)}</b></summary>${parteHtml(id, i)}</details>`).join('') : LEZIONI[id] ? lezioneHtml(id) : a.sess ? '<p class="nota">La lezione di questo argomento non è ancora scritta.</p>' : ''}`;
+  <div class="azioni">${n ? `<button class="secondo" data-a="quiz" data-q="arg:${id}">Quiz, ${Math.min(n, 10)} domande</button>` : ''}${att.length ? `<button class="secondo" data-a="attiva" data-id="${id}" ${manc ? '' : 'disabled'}>${manc ? `Aggiungi ${manc} carte` : 'Carte già nel mazzo'}</button>` : ''}${!LEZIONI[id] && !GUIDE[id] && a.sess ? `<button class="secondo" data-a="chiedi" data-id="${id}">Copia la richiesta di lezione per Claude</button>` : ''}</div>${GUIDE[id] ? GUIDE[id].parti.map((p, i) => `<details class="parte" ${i === Math.min(X.fatte(S, id), GUIDE[id].parti.length - 1) ? 'open' : ''}><summary><b>Parte ${i + 1}: ${esc(p.t)}</b></summary>${parteHtml(id, i)}</details>`).join('') : LEZIONI[id] ? lezioneHtml(id) : a.sess ? libriHtml(id) + '<p class="nota">La guida di questo argomento non è ancora scritta.</p>' : ''}`;
 }
 
 // ---- quiz: vive in S.corrente durante la sessione, altrimenti in Q
@@ -133,14 +138,14 @@ const nuovoQuiz = (ids, o = {}) => ({ ids, ord: Object.fromEntries(ids.map((i) =
 const quizTest = (k) => nuovoQuiz(DOMANDE.filter((d) => d.test && ARG[d.arg].mat === k).map((d) => d.id), { esame: true, test: k, ing: k === 'ing', nome: `Test d'ingresso, ${X.TEST[k].toLowerCase()}`, fine: k === 'ing' ? Date.now() + 12e5 : null });
 function quizHtml() {
   const q = quizOra(); if (!q) return ''; const id = q.ids[q.i], d = DOM[id], r = q.risp[id], dato = r !== undefined, ult = q.i === q.ids.length - 1;
-  return `<div class="riga stato"><span>${q.i + 1} di ${q.ids.length}</span>${q.fine ? '<b id="tempo" role="timer"></b>' : ''}</div><h1 class="dom" tabindex="-1">${esc(d.testo)}</h1><div class="opz" role="group">${q.ord[id].map((k) => `<button data-a="risp" data-k="${k}" aria-pressed="${r === k}" class="${!q.esame && dato ? (k === 0 ? 'giusta' : k === r ? 'errata' : '') : r === k ? 'scelta' : ''}" ${!q.esame && dato ? 'disabled' : ''}>${esc(d.opz[k])}</button>`).join('')}</div>
-  ${q.esame ? `<div class="coppia"><button class="secondo" data-a="q-prima" ${q.i ? '' : 'disabled'}>Precedente</button><button class="primo" data-a="q-dopo">${ult ? 'Consegna' : dato && r !== null ? 'Avanti' : q.ing ? 'Ometti' : 'Non lo so'}</button></div>` : dato ? `<div class="spieg"><b>${r === 0 ? 'Giusto.' : r === null ? 'La risposta era: ' + esc(d.opz[0]) + '.' : 'Non è questa.'}</b> ${esc(d.spieg)}<p class="fonte">Dove controllare: ${esc(d.fonte)}</p></div><button class="primo" data-a="q-dopo">${ult ? 'Vedi com\'è andata' : 'Avanti'}</button>` : '<button class="testo" data-a="risp" data-k="n">Non lo so</button>'}`;
+  return `<div class="riga stato"><span>${q.i + 1} di ${q.ids.length}</span>${q.fine ? '<b id="tempo" role="timer"></b>' : ''}</div><h1 class="dom" tabindex="-1">${ped(esc(d.testo))}</h1><div class="opz" role="group">${q.ord[id].map((k) => `<button data-a="risp" data-k="${k}" aria-pressed="${r === k}" class="${!q.esame && dato ? (k === 0 ? 'giusta' : k === r ? 'errata' : '') : r === k ? 'scelta' : ''}" ${!q.esame && dato ? 'disabled' : ''}>${ped(esc(d.opz[k]))}</button>`).join('')}</div>
+  ${q.esame ? `<div class="coppia"><button class="secondo" data-a="q-prima" ${q.i ? '' : 'disabled'}>Precedente</button><button class="primo" data-a="q-dopo">${ult ? 'Consegna' : dato && r !== null ? 'Avanti' : q.ing ? 'Ometti' : 'Non lo so'}</button></div>` : dato ? `<div class="spieg"><b>${r === 0 ? 'Giusto.' : r === null ? 'La risposta era: ' + esc(d.opz[0]) + '.' : 'Non è questa.'}</b> ${ped(esc(d.spieg))}<p class="fonte">Dove controllare: ${esc(d.fonte)}</p></div><button class="primo" data-a="q-dopo">${ult ? 'Vedi com\'è andata' : 'Avanti'}</button>` : '<button class="testo" data-a="risp" data-k="n">Non lo so</button>'}`;
 }
 function esitoHtml() {
   const q = quizOra(); if (!q) return ''; const ok = q.ids.filter((i) => q.risp[i] === 0).length, sb = q.ids.filter((i) => q.risp[i] !== 0);
   const p = q.ing ? X.punteggioInglese(q.ids, q.risp) : null, num = (x) => x.toLocaleString('it-IT');
   return `<h1 tabindex="-1">${p ? `${num(p.voto)} su 30` : `${ok} su ${q.ids.length}`}</h1><p>${p ? `${p.giuste} giuste, ${p.errate} sbagliate, ${p.omesse} omesse. ${p.superata ? `Sopra la soglia di 18. Incremento in graduatoria: ${p.voto >= 20 && p.voto < 29 ? 'circa ' : ''}${num(p.incremento)} punti.` : 'La soglia è 18: ora sai da dove parti.'}` : q.test ? 'È la tua base di partenza, non un voto.' : sb.length ? 'Gli errori tornano da domani tra le carte, pochi per volta.' : 'Tutte giuste.'}</p>${p?.superata && p.voto >= 20 && p.voto < 29 ? '<p class="nota">Tra 9 e 15 punti il valore è una stima: la tabella completa va presa dal bando.</p>' : ''}
-  <button class="primo" data-a="${S.corrente && vista === 'sessione' ? 'passo' : 'quiz-via'}">${S.corrente && vista === 'sessione' ? 'Avanti' : 'Fine'}</button>${sb.length ? `<section><h2>Da rivedere</h2>${sb.map((i) => `<details><summary><span>${esc(DOM[i].testo)}</span></summary><p><b>${esc(DOM[i].opz[0])}</b></p><p>${esc(DOM[i].spieg)}</p><p class="fonte">Dove controllare: ${esc(DOM[i].fonte)}</p></details>`).join('')}</section>` : ''}`;
+  <button class="primo" data-a="${S.corrente && vista === 'sessione' ? 'passo' : 'quiz-via'}">${S.corrente && vista === 'sessione' ? 'Avanti' : 'Fine'}</button>${sb.length ? `<section><h2>Da rivedere</h2>${sb.map((i) => `<details><summary><span>${ped(esc(DOM[i].testo))}</span></summary><p><b>${ped(esc(DOM[i].opz[0]))}</b></p><p>${ped(esc(DOM[i].spieg))}</p><p class="fonte">Dove controllare: ${esc(DOM[i].fonte)}</p></details>`).join('')}</section>` : ''}`;
 }
 function consegna() {
   const q = quizOra(); if (!q || q.reg) return; q.reg = true;
@@ -169,7 +174,7 @@ function carteHtml() {
   const id = R.coda[R.i], ses = vista === 'sessione';
   if (!id) return `<h1 tabindex="-1">Carte finite</h1><p>${R.i ? `Ne hai ripassate ${R.i}.` : 'Oggi non ce ne sono.'}</p><button class="primo" data-a="${ses ? 'passo' : 'carte-via'}">${ses ? 'Avanti' : 'Fine'}</button>`;
   const c = X.carta(S, id);
-  return `${ses ? '' : indietro('carte-via', 'Carte')}<p class="nota">${R.i + 1} di ${R.coda.length}, ${esc(ARG[c.arg]?.nome || 'Carta tua')}</p><div class="carta"><h1 tabindex="-1">${esc(c.f)}</h1>${R.girata ? `<p>${esc(c.r)}</p>` : ''}</div>${R.girata ? '<div class="tre"><button data-a="valuta" data-k="0">Difficile</button><button data-a="valuta" data-k="1">Medio</button><button data-a="valuta" data-k="2">Facile</button></div>' : '<button class="primo" data-a="gira">Mostra la risposta</button>'}`;
+  return `${ses ? '' : indietro('carte-via', 'Carte')}<p class="nota">${R.i + 1} di ${R.coda.length}, ${esc(ARG[c.arg]?.nome || 'Carta tua')}</p><div class="carta"><h1 tabindex="-1">${ped(esc(c.f))}</h1>${R.girata ? `<p>${ped(esc(c.r))}</p>` : ''}</div>${R.girata ? '<div class="tre"><button data-a="valuta" data-k="0">Difficile</button><button data-a="valuta" data-k="1">Medio</button><button data-a="valuta" data-k="2">Facile</button></div>' : '<button class="primo" data-a="gira">Mostra la risposta</button>'}`;
 }
 
 // ---- disegno
