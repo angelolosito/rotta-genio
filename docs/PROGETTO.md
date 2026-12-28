@@ -9,7 +9,8 @@
 - Prime tre sessioni: test d'ingresso. Poi le fasi seguono la quota di tempo trascorsa fino alla data della scritta.
 - Un argomento è consolidato quando le sessioni previste sono fatte e l'ultima non è risultata debole (esito difficile o verifica sotto il 60%).
 - Carte: 1, 3, 7, 16, 35 giorni; massimo 15 al giorno; massimo 5 carte nuove dagli errori di un quiz.
-- Senza lezione scritta la sessione diventa studio guidato sul testo, con tre punti da spiegare a voce.
+- Guida completa (`dati/guide.js`): una parte per ogni sessione dell'argomento, con spiegazione da zero, esempi, errore tipico, esercizi con soluzione. Per l'elettronica l'ultima parte contiene scaletta da tema e domande d'orale. Le formule e gli esercizi numerici vanno provati nei test.
+- Senza guida né lezione la sessione diventa studio guidato sul testo, con tre punti da spiegare a voce.
 
 ## Fatti del concorso (edizione "anno 2025", bando 23 aprile 2026)
 - Requisiti posseduti alla scadenza delle domande. Marescialli reclutati ex art. 679 c. 1 lett. a): 4 anni e 6 mesi nel ruolo.
@@ -19,4 +20,4 @@
 - Riscontro fatto su fonti secondarie e sull'estratto del bando: il PDF ufficiale non era raggiungibile. Da riverificare sul bando nuovo.
 
 ## Da fare
-Lezioni mancanti (6 scritte); simulatore scritto con griglia; simulatore orale; test fisici; punti titoli.
+Guide complete: 6 su 84 (blocco 1: alg-1..4, cir-1, cir-2; copre fino al 20 gennaio 2027), poi a blocchi nell'ordine di `calendario()`; simulatore scritto con griglia; simulatore orale; test fisici; punti titoli.

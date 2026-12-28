@@ -3,6 +3,7 @@ import { ARG, CODE } from '../dati/materie.js';
 import { DOMANDE, DOM } from '../dati/domande.js';
 import { CARTE } from '../dati/carte.js';
 import { LEZIONI } from '../dati/lezioni.js';
+import { GUIDE } from '../dati/guide.js';
 
 export const SCHEMA = 1, INTERVALLI = [1, 3, 7, 16, 35], MAX_CARTE = 15;
 export const FASI = [['Partenza', 0], ['Fondamenti', .02], ['Tecnica', .31], ['Consolidamento', .64], ['Pre-bando', .86]];
@@ -56,16 +57,34 @@ export function pianoOggi(S, oggi, extra = 0) {
   const giorniStudio = [1, 2, 3, 4, 5, 6, 7].filter((g) => !S.imp.liberi.includes(g) && !S.imp.leggeri.includes(g));
   const pos = Math.max(0, giorniStudio.indexOf(giornoSett(oggi))) + extra;
   const mat = SCHEMI[fase(S, oggi)][pos % 5], arg = prossimoArg(S, mat), a = ARG[arg], n = fatte(S, arg);
-  const ing = pos % 5 === 1 || pos % 5 === 3 ? [{ k: 'inglese', n: 6, min: 7 }] : [];
-  const verifica = { k: 'verifica', min: 5 };
-  const resto = Math.max(8, M - 5 - [...carte, ...ing].reduce((s, p) => s + p.min, 0));
+  const g = GUIDE[arg], corto = M <= 20, tema = g && mat === 'ele' && n === g.parti.length - 1;
+  const ing = !corto && !tema && (pos % 5 === 1 || pos % 5 === 3) ? [{ k: 'inglese', n: 4, min: 5 }] : [];
+  if (corto && carte.length) carte[0].min = 3;
+  const coda = [...(tema && !corto ? [{ k: 'scaletta', min: 6 }] : []), ...ing, { k: 'verifica', min: 3 }];
+  const resto = Math.max(8, M - [...carte, ...coda].reduce((s, p) => s + p.min, 0));
   const banca = DOMANDE.filter((d) => d.arg === arg).length;
   let k, ob;
-  if (n === 0) [k, ob] = LEZIONI[arg] ? ['lezione', 'leggi la lezione breve'] : ['guida', 'studia i tre punti chiave sul tuo testo'];
+  if (g && n < g.parti.length) [k, ob] = ['lezione', `parte ${n + 1} di ${g.parti.length}: ${g.parti[n].t[0].toLowerCase()}${g.parti[n].t.slice(1)}`];
+  else if (n === 0) [k, ob] = LEZIONI[arg] ? ['lezione', 'leggi la lezione breve'] : ['guida', 'studia i tre punti chiave sul tuo testo'];
   else if (mat === 'ele' && n === a.sess - 1 && n >= 1) [k, ob] = ['scaletta', 'scrivi una scaletta da tema'];
   else if (banca >= 5) [k, ob] = ['esercizi', 'allenati con le domande'];
   else [k, ob] = ['pratica', mat === 'mat' ? 'svolgi 5 esercizi dal tuo testo' : 'riassumi con parole tue'];
-  return { tipo: 'studio', arg, n, titolo: a.nome, obiettivo: `${ob[0].toUpperCase()}${ob.slice(1)} e rispondi a 3 verifiche.`, passi: [...carte, { k, min: resto }, ...ing, verifica] };
+  return { tipo: 'studio', arg, n, titolo: a.nome, obiettivo: `${ob[0].toUpperCase()}${ob.slice(1)}.`, passi: [...carte, { k, min: resto }, ...coda] };
+}
+
+// ---- piano completo: simula le sessioni da oggi alla scritta e dice quando arriva ogni argomento
+export function calendario(S, oggi) {
+  const P = { ...S, test: { ...S.test }, arg: structuredClone(S.arg), carte: {}, ripassi: {}, corrente: null }, voci = [], visti = new Set();
+  let finito = null;
+  for (let g = S.sessioni.some((s) => s.data === oggi) ? piu(oggi, 1) : oggi; g < S.imp.scritta; g = piu(g, 1)) {
+    if (['mat', 'ele'].every((m) => CODE[m].every((i) => fatte(P, i) >= ARG[i].sess))) { finito = g; break; }
+    const p = pianoOggi(P, g);
+    if (p.tipo === 'test') { P.test[p.quale] = 1; voci.push({ d: g, t: p.titolo }); }
+    if (p.tipo !== 'studio') continue;
+    if (!visti.has(p.arg)) { visti.add(p.arg); voci.push({ d: g, arg: p.arg }); }
+    (P.arg[p.arg] ||= { n: 0 }).n++; P.arg[p.arg].ultimo = g;
+  }
+  return { voci, finito };
 }
 
 // ---- domande: prima le sbagliate, poi le mai viste, poi le più vecchie

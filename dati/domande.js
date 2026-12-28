@@ -78,6 +78,21 @@ const R = [
 ['e28','ant-1',2,'A parità di area efficace, se la frequenza raddoppia il guadagno:',['quadruplica','raddoppia','si dimezza','resta uguale'],'G = 4πA/λ²: λ si dimezza, quindi G cresce di 4 volte (6 dB).','Calcolo verificabile · '+BAL],
 ['e29','ant-1',2,'La larghezza del fascio a metà potenza si misura tra i punti a:',['−3 dB dal massimo','−10 dB dal massimo','−6 dB dal massimo','−20 dB dal massimo'],'Metà potenza corrisponde a circa −3 dB.',IEEE],
 ['e30','ant-1',3,'La resistenza d\'irradiazione è:',['la resistenza equivalente che dissiperebbe la potenza irradiata','la resistenza ohmica del metallo dell\'antenna','l\'impedenza caratteristica del cavo di discesa','la resistenza dell\'aria attorno all\'antenna'],'È un parametro equivalente: rappresenta energia irradiata, non calore.',IEEE],
+['m41','alg-3',1,'Le condizioni di esistenza di 5/(x² − 4x) sono:',['x ≠ 0 e x ≠ 4','x ≠ 4','x ≠ 0','x ≠ 2 e x ≠ −2'],'x² − 4x = x(x − 4): entrambi i fattori devono essere diversi da zero.',C],
+['m42','alg-3',2,'Per i valori ammessi, (x² − 9)/(x² − 6x + 9) è uguale a:',['(x + 3)/(x − 3)','(x − 3)/(x + 3)','1/(6x)','x + 3'],'(x − 3)(x + 3)/(x − 3)².',C],
+['m43','alg-3',2,'1/x + 2/(x + 1) è uguale a:',['(3x + 1)/(x(x + 1))','3/(2x + 1)','3/(x(x + 1))','(2x + 1)/(x(x + 1))'],'Al numeratore: (x + 1) + 2x.',C],
+['m44','alg-3',2,'Per x ≠ 4, (4 − x)/(x − 4) vale:',['−1','1','0','4 − x'],'I due binomi sono opposti.',C],
+['m45','alg-3',2,'Due resistenze da 60 Ω e 30 Ω in parallelo equivalgono a:',['20 Ω','90 Ω','45 Ω','30 Ω'],'60 · 30 / 90 = 20 Ω.',C],
+['m46','alg-4',1,'L\'equazione 2(x + 1) = 2x + 5 è:',['impossibile','indeterminata','verificata per x = 0','verificata per x = 3'],'Resta 2 = 5, che è falso.',C],
+['m47','alg-4',2,'Risolvi (x − 1)/2 − (x + 2)/3 = 1.',['x = 13','x = 8','x = 1','x = −13'],'Per 6: 3x − 3 − 2x − 4 = 6.',C],
+['m48','alg-4',1,'−3x + 6 ≥ 0 è verificata per:',['x ≤ 2','x ≥ 2','x ≤ −2','x ≥ −2'],'Dividendo per −3 il verso si inverte.',C],
+['m49','alg-4',3,'(x − 3)/(x + 2) ≤ 0 è verificata per:',['−2 < x ≤ 3','−2 ≤ x ≤ 3','x < −2 oppure x ≥ 3','x ≤ 3'],'−2 è escluso perché annulla il denominatore; 3 è compreso.',C],
+['m50','alg-4',2,'Da V = E − r · I si ricava:',['r = (E − V)/I','r = (V − E)/I','r = E − V − I','r = I/(E − V)'],'r · I = E − V, poi si divide per I.',C],
+['e31','cir-2',2,'Alla risonanza, un circuito RLC serie ha:',['impedenza minima e corrente massima','impedenza massima e corrente minima','impedenza infinita e corrente nulla','impedenza uguale alla sola reattanza di L'],'Le tensioni su L e C si compensano: resta solo R.',SED],
+['e32','cir-2',2,'Con f₀ = 1 MHz e Q = 100 la banda passante è:',['10 kHz','100 kHz','100 MHz','1 kHz'],'B = f₀ / Q.','Calcolo verificabile · '+SED],
+['e33','cir-2',2,'Per dimezzare la frequenza di risonanza, a parità di L, la capacità deve:',['quadruplicare','raddoppiare','dimezzarsi','diventare un quarto'],'f₀ dipende dalla radice di C.','Calcolo verificabile · '+SED],
+['e34','cir-2',2,'Secondo il criterio di Barkhausen, a regime il guadagno d\'anello ha:',['modulo 1 e fase multipla di 360°','modulo maggiore di 10 e fase di 180°','modulo 0 e fase di 90°','modulo 1 e fase di 90°'],'Il segnale deve tornare con la stessa ampiezza e in fase.',SED],
+['e35','cir-2',2,'Nell\'oscillatore Colpitts la reazione si preleva da:',['un partitore di condensatori','un partitore di induttori','un cristallo di quarzo in serie','un trasformatore di uscita'],'Il partitore induttivo è tipico dell\'Hartley.',SED],
 ];
 // ---- inglese: [argomento, frase, giusta, altre tre, spiegazione]
 const T = [

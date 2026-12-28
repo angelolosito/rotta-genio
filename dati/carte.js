@@ -7,7 +7,12 @@ alg-2|(a + b)(a − b) = ?|a² − b²
 alg-2|(a ± b)² = ?|a² ± 2ab + b²
 alg-2|Teorema del resto|Il resto di P(x) diviso (x − a) è P(a)
 alg-2|a³ + b³ = ?|(a + b)(a² − ab + b²)
+alg-3|Come si trovano le condizioni di esistenza?|Si scompone il denominatore e si pone ogni fattore diverso da zero
+alg-3|Cosa si può semplificare in una frazione?|Solo i fattori comuni, mai gli addendi
+alg-3|Due resistenze in parallelo|R₁R₂ / (R₁ + R₂)
 alg-4|Quando si inverte il verso di una disequazione?|Quando si moltiplica o divide per un numero negativo
+alg-4|Resta 0 = 5 oppure 0 = 0: che equazione è?|0 = 5 impossibile, 0 = 0 indeterminata
+alg-4|Perché non si toglie il denominatore in una disequazione fratta?|Non se ne conosce il segno, quindi non si sa se invertire il verso
 alg-5|Formula risolutiva di ax² + bx + c = 0|x = (−b ± √(b² − 4ac)) / 2a
 alg-5|Somma e prodotto delle radici|Somma = −b/a, prodotto = c/a
 alg-10|Definizione di logₐ b|L'esponente da dare ad a per ottenere b (a > 0, a ≠ 1, b > 0)
@@ -35,6 +40,10 @@ cir-1|Impedenza caratteristica di una linea senza perdite|Z₀ = √(L/C), con L
 cir-1|Reattanza induttiva e capacitiva|X_L = 2πfL cresce con f; X_C = 1/(2πfC) cala con f
 cir-2|Fattore di merito e banda|Q = f₀ / B
 cir-2|Condizione di Barkhausen|Guadagno d'anello di modulo 1 e fase multipla di 360°
+cir-2|Frequenza di risonanza|f₀ = 1 / (2π√(LC))
+cir-2|Impedenza a f₀ in serie e in parallelo|Serie minima, parallelo massima
+cir-2|Q di un circuito serie|2πf₀L / R
+cir-2|Colpitts e Hartley|Colpitts: partitore di condensatori. Hartley: partitore induttivo
 cir-3|Perché il quarzo è stabile?|È un risonatore piezoelettrico con Q altissimo: la frequenza cambia pochissimo
 cir-4|Angoli di conduzione A, B, C|A 360°, B 180°, C meno di 180°
 cir-5|TWT in una riga|Amplificatore a microonde a banda larga: il fascio cede energia all'onda in una struttura a onda lenta
