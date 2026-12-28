@@ -1,0 +1,1 @@
+{"name":"rotta-genio","private":true,"type":"module","scripts":{"test":"node test/logica.test.js"}}
