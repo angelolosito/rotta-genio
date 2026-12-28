@@ -1,5 +1,5 @@
 // Copia l'app sul telefono. A ogni pubblicazione cambia VERSIONE.
-const VERSIONE = 'rotta-genio-1.2.0';
+const VERSIONE = 'rotta-genio-1.2.1';
 const FILE = ['./', 'index.html', 'css/stile.css', 'js/app.js', 'js/logica.js', 'dati/materie.js', 'dati/domande.js', 'dati/carte.js', 'dati/lezioni.js', 'dati/guide.js', 'dati/guide2.js', 'dati/aiuti.js', 'dati/libri.js', 'font/b612.woff2', 'font/b612-bold.woff2', 'manifest.webmanifest', 'icone/icona.svg', 'icone/icona-192.png', 'icone/icona-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSIONE).then((c) => c.addAll(FILE.map((f) => new Request(f, { cache: 'reload' }))))));
 // Cancella solo le proprie copie: sullo stesso indirizzo github.io ci sono altre app.
